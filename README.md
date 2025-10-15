@@ -23,7 +23,7 @@ A fully functional implementation of the popular 2048 game built with React and 
 1. **Clone the repository**
    ```bash
    git clone <your-repo-url>
-   cd 2048-react
+   cd game-2048
    ```
 
 2. **Install dependencies**

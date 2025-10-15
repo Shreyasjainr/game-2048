@@ -1,0 +1,64 @@
+:root {
+	--bg: #faf8ef;
+	--board: #bbada0;
+	--tile-empty: #cdc1b4;
+	--text: #776e65;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+	font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+	background: var(--bg);
+	color: var(--text);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.app { width: min(92vw, 980px); display: grid; gap: 12px; text-align: center; margin: 18px auto; }
+h1 { margin: 0 0 4px; }
+
+.scoreboard { display: grid; gap: 8px; }
+.scoreboard .stats { display: flex; gap: 16px; justify-content: center; }
+.scoreboard .status { font-size: 0.9rem; opacity: 0.9; }
+
+.board {
+	background: var(--board);
+	border-radius: 8px;
+	padding: 8px;
+	display: grid;
+	gap: 8px;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+}
+
+.tile {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--tile-empty);
+	border-radius: 6px;
+	font-weight: 800;
+	font-size: clamp(14px, 5vw, 28px);
+	color: #3c3a32;
+}
+
+.controls { display: grid; gap: 10px; }
+.controls .buttons { display: grid; grid-template-rows: auto auto auto; gap: 6px; justify-content: center; }
+.controls .buttons .lr { display: flex; gap: 6px; justify-content: center; }
+.controls button, .controls select { padding: 8px 10px; border-radius: 6px; border: 1px solid #ccc; background: white; cursor: pointer; }
+.controls .toolbar { display: flex; gap: 10px; justify-content: center; align-items: center; }
+
+/* Responsive layout: board and controls side-by-side on larger screens */
+.play-area { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 900px) {
+	.play-area {
+		grid-template-columns: 1fr minmax(260px, 320px);
+		justify-content: center;
+		align-items: start;
+	}
+	.controls .buttons { justify-content: stretch; }
+	.controls .toolbar { justify-content: stretch; }
+}
+
